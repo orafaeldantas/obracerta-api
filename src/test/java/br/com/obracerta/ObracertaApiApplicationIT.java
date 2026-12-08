@@ -2,9 +2,11 @@ package br.com.obracerta;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 @SpringBootTest
-class ObracertaApiApplicationTests {
+@Import(TestcontainersConfiguration.class)
+class ObracertaApiApplicationIT {
 
 	@Test
 	void contextLoads() {

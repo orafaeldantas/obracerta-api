@@ -35,34 +35,53 @@ Architectural decisions are recorded as ADRs in [`docs/adr/`](docs/adr/) (Portug
 | [0003](docs/adr/0003-pacotes-por-modulo-de-negocio.md) | Organize packages by business module |
 | [0004](docs/adr/0004-java-25-e-spring-boot-4.md) | Use Java 25 and Spring Boot 4 |
 | [0005](docs/adr/0005-versionamento-da-api-pela-url.md) | Version the API through the URL prefix |
+| [0006](docs/adr/0006-uuid-v7-como-chave-primaria.md) | Use UUID v7 as the primary key |
 
 ## Tech stack
 
 | | In use | Planned |
 |---|---|---|
 | Language | Java 25 (LTS) | |
-| Framework | Spring Boot 4.1, Spring Web MVC, Bean Validation, Actuator | Spring Data JPA, Spring Security |
-| Database | | PostgreSQL, Flyway |
-| Tests | JUnit 6, Spring Boot Test | Mockito, Testcontainers |
-| Build and CI | Maven (wrapper), GitHub Actions | Docker |
+| Framework | Spring Boot 4.1, Spring Web MVC, Bean Validation, Spring Data JPA, Actuator | Spring Security |
+| Database | PostgreSQL 18, Flyway | |
+| Tests | JUnit 6, Spring Boot Test, Testcontainers | Mockito |
+| Build and CI | Maven (wrapper), GitHub Actions, Docker Compose | Docker image |
 
 ## Getting started
 
 ### Prerequisites
 
 - [SDKMAN!](https://sdkman.io/) to install the JDK version pinned in [`.sdkmanrc`](.sdkmanrc)
+- Docker, for the local database and for the integration tests
 
 Maven does not need to be installed: the project uses the Maven Wrapper (`./mvnw`).
+
+### Configure
+
+```bash
+cp .env.example .env     # then set DB_PASSWORD
+```
+
+`.env` is read by Docker Compose and by the application, and is never committed. In other environments, set the same variables as real environment variables.
 
 ### Run
 
 ```bash
 sdk env install          # install and select the JDK pinned in .sdkmanrc
-./mvnw verify            # build and run all tests
+docker compose up -d     # start PostgreSQL
 ./mvnw spring-boot:run   # start the application on port 8080
 ```
 
-The build fails if the JDK in use does not match the version declared in `pom.xml`.
+Database migrations run automatically on startup.
+
+### Test
+
+```bash
+./mvnw test              # unit tests only, no Docker needed
+./mvnw verify            # unit and integration tests (requires Docker)
+```
+
+Integration tests (`*IT`) start their own PostgreSQL container with Testcontainers. The build fails if the JDK in use does not match the version declared in `pom.xml`.
 
 ### Health check
 
