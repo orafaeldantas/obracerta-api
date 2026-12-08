@@ -9,3 +9,4 @@ Cada ADR registra uma decisão arquitetural relevante: o contexto em que foi tom
 | [0003](0003-pacotes-por-modulo-de-negocio.md) | Organizar pacotes por módulo de negócio | Aceita |
 | [0004](0004-java-25-e-spring-boot-4.md) | Usar Java 25 e Spring Boot 4 | Aceita |
 | [0005](0005-versionamento-da-api-pela-url.md) | Versionar a API pelo prefixo da URL | Aceita |
+| [0006](0006-uuid-v7-como-chave-primaria.md) | Usar UUID v7 como chave primária | Aceita |
