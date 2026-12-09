@@ -4,7 +4,7 @@
 
 REST API for managing residential construction and renovation projects, starting with financial control: budget, expenses and payments.
 
-> **Status:** early development. The project foundation is in place, and the first business features are being specified.
+> **Status:** early development. The foundation is in place, and construction persistence is being built. See the [roadmap](docs/roadmap.md) (Portuguese).
 
 ## The problem
 

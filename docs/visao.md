@@ -9,7 +9,7 @@
 | **Público inicial** | Construções e reformas residenciais |
 | **Backend** | Java (LTS) + Spring Boot |
 | **Arquitetura inicial** | Monólito modular expondo uma API REST |
-| **Versão do documento** | 0.5 — 2026-11-16 |
+| **Versão do documento** | 0.6 — 2026-12-09 |
 
 ---
 
@@ -430,6 +430,8 @@ Essas questões orientam as próximas etapas de investigação.
 | **Construção** | Estruturar a aplicação Spring Boot; implementar e testar a primeira funcionalidade; evoluir a API em entregas pequenas |
 | **Validação** | Publicar uma demonstração; coletar feedback; revisar o escopo com base nas evidências |
 
+A fase de construção está detalhada em marcos no [`roadmap.md`](roadmap.md).
+
 ---
 
 ## 16. Histórico de revisões
@@ -441,6 +443,7 @@ Essas questões orientam as próximas etapas de investigação.
 | 0.3 | 2026-10-22 | Inclusão dos termos no código no glossário de domínio | Garantir tradução consistente entre a documentação (pt-BR) e o código (inglês) |
 | 0.4 | 2026-11-11 | Atualização da stack de testes para JUnit 6 | Refletir a versão trazida pelo Spring Boot 4 |
 | 0.5 | 2026-11-16 | Termos da gestão de obras no glossário; regras da seção 9.1 especificadas | Preparar a implementação do cadastro de obras |
+| 0.6 | 2026-12-09 | Referência ao roadmap de construção | Detalhar a fase de construção em marcos verificáveis |
 
 ---
 
